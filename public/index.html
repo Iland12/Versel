@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Love for Maharani 💖</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ff9acb, #ff0062);
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+        overflow: hidden;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        width: 350px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(100, 99, 99, 0.4);
+      }
+
+      h1 {
+        font-size: 20px;
+        font-weight: 900;
+      }
+
+      button {
+        padding: 12px 20px;
+        border: none;
+        background: #ff0077;
+        color: white;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #ff0055;
+        transform: scale(1.05);
+      }
+
+      #mysong {
+        display: none;
+      }
+
+      #loveText {
+        color: black;
+        font-size: 1.6rem;
+        font-weight: 800;
+        border-radius: 10px;
+        padding: 5px;
+        margin-bottom: 20px;
+        animation: heartbeatGlow 3s infinite ease-in-out;
+      }
+
+      #tap {
+        margin-bottom: 2rem;
+        color: red;
+        background-color: white;
+        font-size: 2rem;
+        font-weight: 800;
+        animation: haha 2s infinite ease-in-out;
+      }
+
+      @keyframes haha {
+        0% {
+          transform: scale(0.5);
+        }
+        50% {
+          transform: scale(0.6);
+        }
+        100% {
+          transform: scale(0.5);
+        }
+      }
+
+      @keyframes heartbeatGlow {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 10px rgba(255, 0, 119, 0.4);
+        }
+        50% {
+          transform: scale(1.2);
+          box-shadow: 0 0 10px rgba(255, 0, 119, 0.4);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 10px rgba(255, 0, 119, 0.4);
+        }
+      }
+
+      .feedback {
+        width: 20.5rem;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        margin-top: 10px;
+        font-size: 16px;
+      }
+
+      textarea {
+        height: 120px;
+        resize: none;
+      }
+
+      #msg {
+        margin-top: 10px;
+        font-weight: bold;
+        color: #00ffae;
+      }
+
+      .heart {
+        position: absolute;
+        color: #ff0066;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+        opacity: 0.7;
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(0) translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-800px) translateX(50px);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>💗 Maharani gi nungC paojel 💗</h1>
+
+      <button id="tap">Tap to See Love</button>
+      <div id="loveText"></div>
+
+      <h3 style="margin-top: 2rem; color: green; font-weight: 700">
+        Feedback macha amamm ta makha da thadabirmmu 🙏
+      </h3>
+
+      <audio id="mysong" controls loop>
+        <source src="./LanadelRay.mp3" type="audio/mpeg" />
+      </audio>
+
+      <div class="feedback">
+        <input type="text" id="name" placeholder="Your Name" />
+        <textarea id="feedback" placeholder="Your message..."></textarea>
+      </div>
+      <button onclick="sendFeedback()">Send ➤</button>
+
+      <div id="msg"></div>
+    </div>
+
+    <script>
+      const button = document.querySelector("#tap");
+      const song = document.querySelector("#mysong");
+
+      button.addEventListener("click", () => {
+        song.play();
+        button.style.display = "none";
+        document.getElementById("loveText").innerHTML =
+          "❤️ Maharani ubada atoppa shkhenbi ga loi kwbini. ❤️";
+
+        setInterval(() => {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.innerHTML = "❤️";
+          heart.style.left = Math.random() * window.innerWidth + "px";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 5000);
+        }, 500);
+      });
+
+      async function sendFeedback() {
+        const name = document.getElementById("name").value.trim();
+        const message = document.getElementById("feedback").value.trim();
+
+        if (!name || !message) {
+          alert("Please enter name and message.");
+          return;
+        }
+
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, message }),
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          document.getElementById("msg").innerHTML = "💚 Sent successfully!";
+          document.getElementById("name").value = "";
+          document.getElementById("feedback").value = "";
+        } else {
+          document.getElementById("msg").innerHTML = "❌ Error!";
+        }
+      }
+    </script>
+  </body>
+</html>
